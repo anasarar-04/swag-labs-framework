@@ -1,11 +1,9 @@
 package data;
 
-import model.Product;
-import org.testng.annotations.DataProvider;
-
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import model.Product;
 
 public final class TestData {
 
@@ -32,7 +30,7 @@ public final class TestData {
     public static final String COMPLETE_HEADER = "Thank you for your order!";
     public static final int EXPECTED_PRODUCT_COUNT = 6;
 
-    // Expected prices: the business price list
+    // The business price list
     public static Map<String, Double> expectedCatalog() {
         Map<String, Double> catalog = new LinkedHashMap<>();
         catalog.put("Sauce Labs Backpack", 29.99);
@@ -55,8 +53,7 @@ public final class TestData {
         };
     }
 
-    @DataProvider(name = "checkoutErrors", parallel = true)
-    public static Object[][] checkoutErrors() {
+    public static Object[][] checkoutErrorRows() {
         return new Object[][]{
                 {"", "", "", "Error: First Name is required"},
                 {FIRST_NAME, "", "", "Error: Last Name is required"},
@@ -64,8 +61,7 @@ public final class TestData {
         };
     }
 
-    @DataProvider(name = "sortOptions", parallel = true)
-    public static Object[][] sortOptions() {
+    public static Object[][] sortOptionRows() {
         return new Object[][]{
                 {"Name (A to Z)", Comparator.comparing(Product::getName)},
                 {"Name (Z to A)", Comparator.comparing(Product::getName).reversed()},
@@ -74,8 +70,7 @@ public final class TestData {
         };
     }
 
-    @DataProvider(name = "imageUsers", parallel = true)
-    public static Object[][] imageUsers() {
+    public static Object[][] imageUserRows() {
         return new Object[][]{
                 {STANDARD_USER},
                 {PROBLEM_USER}
