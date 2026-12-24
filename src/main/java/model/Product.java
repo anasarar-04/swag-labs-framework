@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Locale;
+
 public class Product {
 
     private final String name;
@@ -26,6 +28,6 @@ public class Product {
 
     @Override
     public String toString() {
-        return String.format("%s ($%.2f)", name, price);
+        return String.format(Locale.US, "%s ($%.2f)", name, price);
     }
 }
