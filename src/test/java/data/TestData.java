@@ -44,8 +44,7 @@ public final class TestData {
         return catalog;
     }
 
-    @DataProvider(name = "loginErrors", parallel = true)
-    public static Object[][] loginErrors() {
+    public static Object[][] loginErrorRows() {
         return new Object[][]{
                 {"", "", "Epic sadface: Username is required"},
                 {STANDARD_USER, "", "Epic sadface: Password is required"},
