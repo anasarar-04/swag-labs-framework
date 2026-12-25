@@ -55,10 +55,12 @@ public class ProductsPage extends BasePage {
 
     @Step("Get cart badge count")
     public int getCartBadgeCount() {
-        if (!isVisible(cartBadge)) {
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge));
+            return Integer.parseInt(driver.findElement(cartBadge).getText());
+        } catch (org.openqa.selenium.TimeoutException e) {
             return 0;
         }
-        return Integer.parseInt(text(cartBadge));
     }
 
     @Step("Get product image sources")
@@ -74,6 +76,7 @@ public class ProductsPage extends BasePage {
     @Step("Open the cart")
     public CartPage openCart() {
         click(cartLink);
+        wait.until(ExpectedConditions.urlContains("cart.html"));
         return new CartPage(driver);
     }
 

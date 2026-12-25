@@ -32,7 +32,8 @@ public class CartPage extends BasePage {
     @Step("Remove {name} from the cart")
     public CartPage remove(String name) {
         WebElement item = findItemByName(name);
-        item.findElement(By.cssSelector("button")).click();
+        item.findElement(By.cssSelector("[data-test^='remove']")).click();
+        wait.until(ExpectedConditions.invisibilityOf(item));
         return this;
     }
 
@@ -42,8 +43,15 @@ public class CartPage extends BasePage {
         return new CheckoutInfoPage(driver);
     }
 
+    @Step("Continue shopping")
+    public ProductsPage continueShopping() {
+        click(By.id("continue-shopping"));
+        return new ProductsPage(driver);
+    }
+
     private WebElement findItemByName(String name) {
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(".cart_list")));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".cart_list")));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(cartItems));
         for (WebElement item : driver.findElements(cartItems)) {
             if (item.findElement(itemName).getText().equals(name)) {
                 return item;
