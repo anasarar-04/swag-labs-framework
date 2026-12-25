@@ -12,7 +12,7 @@ import java.util.List;
 
 public class CheckoutOverviewPage extends BasePage {
 
-    private final By itemPrice = By.cssSelector(".inventory_item_price");
+    private final By itemPrice = By.cssSelector("[data-test='inventory-item-price']");
     private final By itemTotal = By.cssSelector(".summary_subtotal_label");
     private final By tax = By.cssSelector(".summary_tax_label");
     private final By total = By.cssSelector(".summary_total_label");
@@ -50,6 +50,7 @@ public class CheckoutOverviewPage extends BasePage {
     @Step("Finish the order")
     public CheckoutCompletePage finish() {
         click(finishButton);
+        wait.until(ExpectedConditions.urlContains("checkout-complete.html"));
         return new CheckoutCompletePage(driver);
     }
 }
