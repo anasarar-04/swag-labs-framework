@@ -21,6 +21,7 @@ pipeline {
 
         stage('Build') {
             steps {
+                bat 'if exist allure-results rmdir /s /q allure-results'
                 bat 'mvn clean test-compile'
             }
         }
