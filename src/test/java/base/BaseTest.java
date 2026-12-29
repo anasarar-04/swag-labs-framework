@@ -29,6 +29,7 @@ public abstract class BaseTest {
                 ChromeOptions options = new ChromeOptions();
                 if (headless) {
                     options.addArguments("--headless=new");
+                    options.addArguments("--window-size=1920,1080");
                 }
                 driver = new ChromeDriver(options);
             }
