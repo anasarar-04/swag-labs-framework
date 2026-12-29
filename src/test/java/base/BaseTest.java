@@ -30,6 +30,9 @@ public abstract class BaseTest {
                 if (headless) {
                     options.addArguments("--headless=new");
                     options.addArguments("--window-size=1920,1080");
+                    options.addArguments("--user-data-dir=" + java.nio.file.Paths.get(System.getProperty("java.io.tmpdir"), "chrome-" + Thread.currentThread().getId() + "-" + System.nanoTime()));
+                    options.addArguments("--no-sandbox");
+                    options.addArguments("--disable-dev-shm-usage");
                 }
                 driver = new ChromeDriver(options);
             }
