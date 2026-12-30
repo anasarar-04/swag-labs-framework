@@ -1,1 +1,1 @@
-# Swag Labs Framework (version A)
+# Swag Labs Framework (version B)
